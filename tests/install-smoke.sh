@@ -5,14 +5,14 @@
 # the server, the parser and the highlight queries.
 #
 # The pinned revision may not be published yet, so the grammar is fetched
-# from a local tree-sitter checkout (QUAZI_TREE_SITTER_DIR, default
+# from a local tree-sitter checkout (QZ_TREE_SITTER_DIR, default
 # ../tree-sitter) at the same revision.
 set -euo pipefail
 
 : "${HX:=hx}"
 : "${QZ:=qz}"
 repository_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-grammar_dir=$(CDPATH= cd -- "${QUAZI_TREE_SITTER_DIR:-$repository_dir/../tree-sitter}" && pwd)
+grammar_dir=$(CDPATH= cd -- "${QZ_TREE_SITTER_DIR:-$repository_dir/../tree-sitter}" && pwd)
 qz_path=$(type -P -- "$QZ")
 work_dir=$(mktemp -d)
 trap 'rm -rf -- "$work_dir"' EXIT

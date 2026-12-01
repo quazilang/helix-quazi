@@ -43,7 +43,7 @@ configuration, copies the queries, runs `hx --grammar fetch` and
 `hx --grammar build`, and requires `hx --health quazi` to report the server,
 the parser and the highlight queries. Until the pinned grammar revision is
 published, it fetches that revision from the local `../tree-sitter` checkout
-(override with `QUAZI_TREE_SITTER_DIR`):
+(override with `QZ_TREE_SITTER_DIR`):
 
 ```bash
 HX=/path/to/hx QZ=/path/to/qz bash tests/install-smoke.sh
